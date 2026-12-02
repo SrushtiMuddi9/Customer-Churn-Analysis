@@ -1,0 +1,2 @@
+total_customers,churned_customers,retained_customers,churn_rate_pct,avg_tenure_months,avg_monetary_value
+5000,232,4768,4.64,36.41,494.84

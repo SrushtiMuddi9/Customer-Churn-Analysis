@@ -1,0 +1,31 @@
+-- Create these measures in Power BI after importing customers_cleaned.csv.
+
+Total Customers =
+DISTINCTCOUNT(customers_cleaned[customer_id])
+
+Churned Customers =
+CALCULATE([Total Customers], customers_cleaned[churned] = 1)
+
+Retained Customers =
+CALCULATE([Total Customers], customers_cleaned[churned] = 0)
+
+Churn Rate =
+DIVIDE([Churned Customers], [Total Customers], 0)
+
+Retention Rate =
+DIVIDE([Retained Customers], [Total Customers], 0)
+
+Average Customer Value =
+AVERAGE(customers_cleaned[monetary_value])
+
+Average Tenure =
+AVERAGE(customers_cleaned[tenure_months])
+
+High Risk Customers =
+CALCULATE(
+    [Total Customers],
+    customers_cleaned[risk_band] = "High"
+)
+
+Average Satisfaction =
+AVERAGE(customers_cleaned[satisfaction_score])
